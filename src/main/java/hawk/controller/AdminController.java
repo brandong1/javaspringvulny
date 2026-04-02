@@ -4,6 +4,7 @@ import hawk.entity.User;
 import hawk.form.Search;
 import hawk.service.UserSearchService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -42,6 +43,7 @@ public class AdminController {
         return "user-search";
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping( "/admin/search")
     public String searchSubmit(@ModelAttribute Search search, Model model) {
         List<User> users = userSearchService.search(search);
